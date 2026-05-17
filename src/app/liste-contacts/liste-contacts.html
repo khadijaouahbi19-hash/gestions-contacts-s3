@@ -1,0 +1,124 @@
+<div class="container">
+  <h2>📇 Gestion des Contacts</h2>
+
+  <!-- Boutons de filtre -->
+  <div class="filters">
+    <button 
+      class="btn" 
+      [class.active]="filterActif === null"
+      (click)="setFilter(null)">
+      Tous ({{ contacts.length }})
+    </button>
+    <button 
+      class="btn btn-success" 
+      [class.active]="filterActif === true"
+      (click)="setFilter(true)">
+      ✅ Actifs ({{ contacts.filter(c => c.actif).length }})
+    </button>
+    <button 
+      class="btn btn-danger" 
+      [class.active]="filterActif === false"
+      (click)="setFilter(false)">
+      ❌ Inactifs ({{ contacts.filter(c => !c.actif).length }})
+    </button>
+  </div>
+
+  <!-- Message d'information -->
+  @if (contacts.length > 10) {
+    <p class="info">📈 Carnet bien rempli !</p>
+  } @else if (contacts.length > 0) {
+    <p class="info">📈 {{ contacts.length }} contact(s) enregistré(s)</p>
+  } @else {
+    <p class="info">📈 Le carnet est vide.</p>
+  }
+
+  <!-- Liste des contacts -->
+  @if (contactsFiltres.length === 0) {
+    <p class="empty-message">Aucun contact dans cette catégorie.</p>
+  }
+
+  <ul class="contact-list">
+    @for (c of contactsFiltres; track c.email; let i = $index; let first = $first; let last = $last; let even = $even) {
+      <li
+         [appSurvol]="c.role === 'admin' ? '#FFE0E0' : '#E0F0FF'"
+        [ngClass]="{
+          'contact-actif': c.actif,
+          'contact-inactif': !c.actif,
+          'top-score': c.score >= 16,
+          'premier-item': first,
+          'dernier-item': last,
+          'ligne-paire': even,
+          'ligne-impaire': !even
+        }">
+       
+        
+        <div class="contact-header">
+          <span class="numero">{{ i + 1 }}.</span>
+          
+          <!-- Nom avec uppercase et initiales -->
+          <strong class="nom">{{ c.nom | uppercase }}</strong>
+          <span class="initiales">({{ c.nom | initiales }})</span>
+          
+          <!-- Rôle avec @switch -->
+          @switch (c.role) {
+            @case ('admin') {
+              <span class="badge admin">👑 Admin</span>
+            }
+            @case ('user') {
+              <span class="badge user">👤 Utilisateur</span>
+            }
+            @case ('guest') {
+              <span class="badge guest">👁️ Visiteur</span>
+            }
+            @default {
+              <span class="badge">❓ Rôle inconnu</span>
+            }
+          }
+        </div>
+
+        <div class="contact-details">
+          <!-- Email avec slice -->
+          <span class="email">📧 {{ c.email | slice:0:25 }}{{ c.email.length > 25 ? '...' : '' }}</span>
+          
+          <!-- Score et mention -->
+          <span class="score" [ngClass]="{
+            'score-excellent': c.score >= 16,
+            'score-passable': c.score >= 10 && c.score < 16,
+            'score-echec': c.score < 10
+          }">
+            📊 Score: {{ c.score | number:'1.1-1' }}/20
+            ({{ c.score / 20 | percent:'1.0-0' }})
+          </span>
+          
+          <span class="mention">{{ c.score | mention }}</span>
+          
+          <!-- Statut actif/inactif -->
+          @if (c.actif) {
+            <span class="status actif">🟢 Actif</span>
+          } @else {
+            <span class="status inactif">🔴 Inactif</span>
+          }
+          
+          <!-- Indicateurs premier/dernier -->
+          @if (first) {
+            <small class="flag">⭐ Premier</small>
+          }
+          @if (last) {
+            <small class="flag">🏁 Dernier</small>
+          }
+        </div>
+
+        <div class="contact-actions">
+          <button class="btn-toggle" (click)="toggleActif(c.email)">
+            {{ c.actif ? '🔘 Désactiver' : '🟢 Activer' }}
+          </button>
+          <button class="btn-delete" (click)="supprimer(c.email)">
+            🗑️ Supprimer
+          </button>
+        </div>
+      </li>
+    } @empty {
+      <li class="empty-list">Aucun résultat pour ce filtre.</li>
+    }
+  </ul>
+</div>

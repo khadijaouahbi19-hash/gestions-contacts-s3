@@ -1,0 +1,142 @@
+<div class="stats-container">
+  <h3>📊 Statistiques des contacts</h3>
+  
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value">{{ totalContacts }}</div>
+      <div class="stat-label">Total contacts</div>
+    </div>
+    
+    <div class="stat-card success">
+      <div class="stat-value">{{ totalActifs }}</div>
+      <div class="stat-label">Contacts actifs</div>
+    </div>
+    
+    <div class="stat-card danger">
+      <div class="stat-value">{{ totalInactifs }}</div>
+      <div class="stat-label">Contacts inactifs</div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-value">{{ scoreMoyen }}/20</div>
+      <div class="stat-label">Score moyen</div>
+    </div>
+  </div>
+
+  <!-- Barre de progression avec ngStyle -->
+  <div class="progress-section">
+    <label>Taux d'activité :</label>
+    <div class="progress-bar-container">
+      <div 
+        class="progress-bar-fill"
+        [ngStyle]="{
+          'width': tauxActivite + '%',
+          'background-color': couleurBarre
+        }">
+      </div>
+    </div>
+    <span class="progress-label">{{ tauxActivite }}%</span>
+  </div>
+
+  <!-- Texte avec couleur dynamique -->
+  <p 
+    class="score-message"
+    [ngStyle]="{
+      'color': couleurScore,
+      'font-weight': 'bold',
+      'padding': '10px',
+      'border-radius': '8px',
+      'background-color': '#f5f5f5'
+    }">
+    @if (scoreMoyen >= 16) {
+      🌟 Excellente performance globale !
+    } @else if (scoreMoyen >= 12) {
+      👍 Performance satisfaisante
+    } @else {
+      📈 Des efforts à fournir
+    }
+  </p>
+
+  <!-- Détails avec pipes built-in -->
+  <div class="details">
+    <small>
+      Dernière mise à jour : {{ today | date:'dd/MM/yyyy HH:mm:ss' }}
+    </small>
+  </div>
+</div>
+
+<style>
+  .stats-container {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    border-radius: 12px;
+    color: white;
+    margin-top: 20px;
+  }
+
+  .stats-container h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.2);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: bold;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    opacity: 0.9;
+    margin-top: 5px;
+  }
+
+  .progress-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .progress-bar-container {
+    flex: 1;
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+    height: 20px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    transition: width 0.5s ease;
+    border-radius: 10px;
+  }
+
+  .progress-label {
+    font-weight: bold;
+    min-width: 45px;
+  }
+
+  .score-message {
+    text-align: center;
+  }
+
+  .details {
+    text-align: center;
+    margin-top: 15px;
+    opacity: 0.8;
+  }
+</style>
